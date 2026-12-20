@@ -1,7 +1,3 @@
----------------
----- INPUT ----
----------------
-
 hl.config({
     input = {
         kb_layout  = "us",
@@ -12,7 +8,7 @@ hl.config({
 
         follow_mouse = 1,
 	    accel_profile = "flat",
-        sensitivity = 0.3, -- -1.0 - 1.0, 0 means no modification.
+        sensitivity = 0.5, -- -1.0 - 1.0, 0 means no modification.
 
         scroll_method = "on_button_down",
         scroll_button = 274,

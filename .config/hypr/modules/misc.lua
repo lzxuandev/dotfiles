@@ -1,7 +1,3 @@
-----------------
-----  MISC  ----
-----------------
-
 hl.config({
     misc = {
         force_default_wallpaper = 1,    -- Set to 0 or 1 to disable the anime mascot wallpapers
@@ -12,6 +8,12 @@ hl.config({
     },
 
     binds = {
-        hide_special_on_workspace_change = true
-    }
+        hide_special_on_workspace_change = true,
+        scroll_event_delay = 50
+    },
+
+	xwayland = {
+		force_zero_scaling = true
+	}
+
 })

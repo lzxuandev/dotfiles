@@ -7,7 +7,6 @@ on-button-left=dismiss
 on-button-middle=dismiss
 on-button-right=dismiss
 on-touch=dismiss
-on-notify=exec mpv /home/lzx/.local/share/sounds/message.oga
 
 # STYLE OPTIONS
 font="JetBrainsMono Nerd Font", 12

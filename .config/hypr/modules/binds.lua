@@ -1,51 +1,35 @@
----------------------
----- KEYBINDINGS ----
----------------------
-
 local mainMod = "SUPER"
-local in_special = false
 
 hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen({ mode = "maximized", action = "toggle" }))
 hl.bind(mainMod .. " + Q", hl.dsp.window.close())
+hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
+
 hl.bind(mainMod .. " + R", hl.dsp.exec_cmd("hyprctl reload && notify-send 'Hyprland' 'Config reloaded'"), { locked = true, repeating = false })
 hl.bind(mainMod .. " + T", hl.dsp.exec_cmd("foot"))
-hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
-hl.bind(mainMod .. " + Z", hl.dsp.exec_cmd("pkill localsend || localsend"), { repeating = false })
 
-hl.bind(mainMod .. " + Space", hl.dsp.exec_cmd("pkill rofi || rofi -show drun -theme ~/.config/rofi/launchers/config.rasi"))
-hl.bind(mainMod .. " + W"    , hl.dsp.exec_cmd("pkill rofi || ~/.config/rofi/wallpicker/wallpicker.sh"))
-hl.bind(mainMod .. " + P"    , hl.dsp.exec_cmd("pkill rofi || ~/.config/rofi/musicplayer/musicplayer.sh"))
-hl.bind(mainMod .. " + C"    , hl.dsp.exec_cmd("pkill rofi || ~/.config/rofi/clipboard/clipboard.sh"))
-hl.bind(mainMod .. " + X"    , hl.dsp.exec_cmd("pkill rofi || ~/.config/rofi/powermenu/powermenu.sh"))
+-- hl.bind(mainMod .. " + Space", hl.dsp.exec_cmd("pkill rofi || rofi -show drun -theme ~/.config/rofi/launchers/config.rasi"))
+-- hl.bind(mainMod .. " + W"    , hl.dsp.exec_cmd("pkill rofi || ~/.config/rofi/wallpicker/wallpicker.sh"))
+-- hl.bind(mainMod .. " + P"    , hl.dsp.exec_cmd("pkill rofi || ~/.config/rofi/musicplayer/musicplayer.sh"))
+-- hl.bind(mainMod .. " + C"    , hl.dsp.exec_cmd("pkill rofi || ~/.config/rofi/clipboard/clipboard.sh"))
+-- hl.bind(mainMod .. " + X"    , hl.dsp.exec_cmd("pkill rofi || ~/.config/rofi/powermenu/powermenu.sh"))
+
+hl.bind(mainMod .. " + Space", hl.dsp.exec_cmd("lishell --launcher"))
+hl.bind(mainMod .. " + Tab"  , hl.dsp.exec_cmd("lishell --home"))
+hl.bind(mainMod .. " + W"    , hl.dsp.exec_cmd("lishell --wallpaper"))
+hl.bind(mainMod .. " + P"    , hl.dsp.exec_cmd("lishell --music"))
+hl.bind(mainMod .. " + X"    , hl.dsp.exec_cmd("lishell --power"))
+hl.bind(mainMod .. " + C"    , hl.dsp.exec_cmd("lishell --capture"))
 
 hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd("bash ~/.config/script/screen-partial.sh"), { locked = true, repeating = false })
 hl.bind(mainMod .. " + SHIFT + T", hl.dsp.exec_cmd("bash ~/.config/script/screen-ocr.sh"), { locked = true, repeating = false })
 hl.bind(mainMod .. " + SHIFT + C", hl.dsp.exec_cmd("hyprpicker -a -n -s 2"), { locked = true, repeating = false })
 hl.bind(mainMod .. " + SHIFT + E", hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"))
 
-hl.bind(mainMod .. " + O", function()
-    in_special = not in_special
-    hl.dispatch(hl.dsp.exec_cmd("bash ~/.config/script/toggle-waybar.sh"))
-    hl.dispatch(hl.dsp.workspace.toggle_special("scratchpad"))
-end)
-
-hl.bind(mainMod .. " + U", function()
-    if in_special then return end
-    hl.dispatch(hl.dsp.focus({ workspace = "-1" }))
-end)
-
-hl.bind(mainMod .. " + I", function()
-    if in_special then return end
-    hl.dispatch(hl.dsp.focus({ workspace = "e+1" }))
-end)
-
-hl.bind(mainMod .. " + M", function()
-    if in_special then
-        hl.dispatch(hl.dsp.window.move({ workspace = 1, follow = false }))
-    else
-        hl.dispatch(hl.dsp.window.move({ workspace = "special:scratchpad", follow = false }))
-    end
-end)
+local in_special = false
+hl.bind(mainMod .. " + O", function() in_special = not in_special hl.dispatch(hl.dsp.exec_cmd("bash ~/.config/script/toggle-waybar.sh")) hl.dispatch(hl.dsp.workspace.toggle_special("scratchpad")) end)
+hl.bind(mainMod .. " + U", function() if in_special then return end hl.dispatch(hl.dsp.focus({ workspace = "-1" })) end)
+hl.bind(mainMod .. " + I", function() if in_special then return end hl.dispatch(hl.dsp.focus({ workspace = "e+1" })) end)
+hl.bind(mainMod .. " + M", function() if in_special then hl.dispatch(hl.dsp.window.move({ workspace = 1, follow = false })) else hl.dispatch(hl.dsp.window.move({ workspace = "special:scratchpad", follow = false })) end end)
 
 hl.bind(mainMod .. " + left", hl.dsp.focus({ direction = "left" }))
 hl.bind(mainMod .. " + right", hl.dsp.focus({ direction = "right" }))
@@ -68,7 +52,10 @@ hl.bind(mainMod .. " + SHIFT + J", hl.dsp.window.swap({ direction = "d" }))
 hl.bind(mainMod .. " + Backslash", hl.dsp.window.swap({ next = "" }))
 hl.bind(mainMod .. " + period", hl.dsp.window.resize({ x = 50, y = 0, relative = true }), { repeating = true })
 hl.bind(mainMod .. " + comma", hl.dsp.window.resize({ x = -50, y = 0, relative = true }), { repeating = true })
-hl.bind(mainMod .. " + tab", hl.dsp.window.cycle_next(), { repeating = true })
+hl.bind(mainMod .. " + minus", hl.dsp.exec_cmd("bash ~/.config/script/toggle-volume.sh down"), {repeating = true})
+hl.bind(mainMod .. " + equal", hl.dsp.exec_cmd("bash ~/.config/script/toggle-volume.sh up"), {repeating = true})
+hl.bind("Prior", hl.dsp.exec_cmd("bash ~/.config/script/toggle-volume.sh up"), {repeating = true})
+hl.bind("Next", hl.dsp.exec_cmd("bash ~/.config/script/toggle-volume.sh down"), {repeating = true})
 
 for i = 1, 5 do
     local key = i
@@ -76,8 +63,8 @@ for i = 1, 5 do
     hl.bind(mainMod .. " + SHIFT + " .. key, hl.dsp.window.move({ workspace = i, follow = false }))
 end
 
-hl.bind(mainMod .. " + mouse_down", hl.dsp.focus({ workspace = "-1" }))
-hl.bind(mainMod .. " + mouse_up", hl.dsp.focus({ workspace = "e+1" }))
+hl.bind(mainMod .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
+hl.bind(mainMod .. " + mouse_up", hl.dsp.focus({ workspace = "e-1" }))
 
 hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })
 hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
